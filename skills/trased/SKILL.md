@@ -63,10 +63,10 @@ Use a session when you need to click, type or move through several pages.
    ```
 
    ```
-     heading "Sign in"
-   [3] textbox "Email"
-   [4] textbox "Password"
-   [6] button "Sign in"
+   # Sign in
+   [3 textbox Email]
+   [4 textbox Password]
+   [6 button Sign in] [7 Forgot your password?]
    ```
 
 3. **Act.** Pass an id from the latest look.
@@ -82,8 +82,8 @@ Use a session when you need to click, type or move through several pages.
    `{"action": "press", "key": "Enter"}` (Enter, Tab or Escape). A reply with
    `"ok": false` carries the reason, such as a dialog covering the control.
 
-4. **Look again** after every action. Ids change when the page changes, so always use the
-   ones from the latest look.
+4. **Read the reply.** Each action answers with what changed on screen. An id stays with its
+   control until the page loads a new document; look again when you want the whole screen.
 
 5. **Close** when you are done. Open sessions count against the account's limit and use
    its minutes.

@@ -21,17 +21,18 @@ Gemini CLI, Zed and any other MCP client.
 
 ## What the agent sees
 
-A page comes back as text in reading order, with an id in brackets on every control the
-agent can use:
+A page comes back as text in reading order. Things on one row share a line, and every
+control the agent can use has an id in brackets:
 
 ```
-  heading "Sign in"
-[3] textbox "Email"
-[4] textbox "Password"
-[6] button "Sign in"
+# Sign in
+[3 textbox Email]
+[4 textbox Password]
+[6 button Sign in] [7 Forgot your password?]
 ```
 
-The agent passes an id to `click` or `type`. Clicks are real mouse clicks, and the agent
+A link has no role word. The agent passes an id to `click` or `type`, and an id stays with
+its control until the page loads a new document. Clicks are real mouse clicks, and the agent
 is told when something is covering its target.
 
 ## Connect

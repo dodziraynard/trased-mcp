@@ -16,8 +16,8 @@ Trased gives you a real Chrome running in the cloud. Its tools come from the `tr
 
 ## How to work
 
-1. Call `open` with a URL. You get a session id and the page as short text. Every control you can use has an id in [brackets].
-2. Act with `click` and `type`, passing the id from the latest result. Ids change when the page changes. `click` and `navigate` return the new page.
+1. Call `open` with a URL. You get a session id and the page as short text. Every control you can use has an id in brackets, such as [12 Sign in].
+2. Act with `click` and `type`, passing the number. An id stays with its control until the page loads a new document. Each action answers with what changed on screen, and `navigate` with the new page.
 3. Use `look` to see what is on screen now, `read` for the whole page as markdown, and `screenshot` when layout or an image matters.
 4. Call `close` when you are done.
 
