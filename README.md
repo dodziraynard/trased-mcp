@@ -1,5 +1,7 @@
 # Trased: a real cloud browser for AI agents
 
+[![mcptry](https://mcptry.com/badge/dev.trased/browser)](https://mcptry.com/servers/dev.trased/browser)
+
 Trased gives your agent its own Chrome in the cloud. Add one address to your MCP client
 and the agent can open a page, read it as short text, click, type, stay signed in, and
 bring back screenshots or markdown. There is nothing to install.
