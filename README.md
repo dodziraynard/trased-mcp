@@ -101,6 +101,8 @@ A client that can't open a sign-in page can send the key as a header:
 | `navigate` | Go to another URL in the same session, keeping its cookies and sign-in. |
 | `screenshot` | A PNG of the screen. Set `full_page` for the whole page. |
 | `login` | Fill a sign-in or sign-up form without seeing the password. `fill` types the login your vault holds for the site; `create` makes and saves a new one. |
+| `handoff` | Hand the browser to you for a step only you can do, in the conversation or by link. What you type is never shown to the agent. |
+| `handoff_wait` | Wait for you to finish. Returns the moment you press Done. |
 | `close` | End the session. The browser is destroyed. |
 
 ## Staying signed in
@@ -124,10 +126,28 @@ login you add yourself is open to the agents you tick. When an agent has no logi
 use on a site, `login` answers with a link: open it, add the login or allow the agent,
 and tell the agent to try again.
 
+## When your agent needs you
+
+Some steps are yours alone: signing in to an account of your own, approving a two-factor
+prompt, solving a CAPTCHA. For these the agent calls `handoff` and steps back until you
+are done.
+
+- **In the conversation.** In a chat app that shows MCP Apps, such as Claude, a card
+  appears in the chat. Press **Open the browser** and the agent's browser fills the view.
+  Tap, type and scroll as you would on the site, then press **Done**.
+- **By link.** Every hand-off also comes with a link. It opens the same browser in a tab
+  on any device, signed in to your Trased account. The link stays good for 10 minutes.
+
+The bar at the top always shows the real site's address. What you type goes to the site
+and the agent can't see it; a password you type stays hidden from everything the agent
+reads afterwards. You have 15 minutes with the browser. Press **Done** and the agent
+carries on from the page you left. With a profile, the sign-in is saved at that moment.
+
 ## What Trased handles for the agent
 
 - Cookie banners are accepted as pages load.
 - Typed passwords and one-time codes are removed from everything the agent reads.
+- Steps only you can do come to you as a hand-off, and the agent waits.
 - Alert and confirm boxes are accepted, and the agent is told.
 - Private network addresses are refused.
 - Each session is its own browser, destroyed when it closes.
