@@ -100,6 +100,7 @@ A client that can't open a sign-in page can send the key as a header:
 | `press` | Enter, Tab or Escape. |
 | `navigate` | Go to another URL in the same session, keeping its cookies and sign-in. |
 | `screenshot` | A PNG of the screen. Set `full_page` for the whole page. |
+| `login` | Fill a sign-in or sign-up form without seeing the password. `fill` types the profile's saved login for the site; `create` makes and saves a new one. |
 | `close` | End the session. The browser is destroyed. |
 
 ## Staying signed in
@@ -107,6 +108,15 @@ A client that can't open a sign-in page can send the key as a header:
 Give `open` a `profile` name. The session starts with the cookies and site storage the
 last session with that name ended with, and saves them again when it closes. Sign in
 once, and later sessions with the same profile are already signed in.
+
+## Signing in without seeing the password
+
+Open the session with a `profile`, go to the sign-in or sign-up page, and call `login`.
+`create` makes a strong password, saves it to the profile and types it. `fill` types the
+login the profile holds for that site. The agent and the app it runs in never see the
+password: Trased types it into the page and removes it from everything the session
+returns. A login is only typed on the site it was saved for, on an https page, into a
+password field.
 
 ## What Trased handles for the agent
 
