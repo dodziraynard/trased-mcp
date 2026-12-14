@@ -1,0 +1,5 @@
+{
+  "servers": {
+    "trased": { "type": "http", "url": "https://api.trased.dev/mcp" }
+  }
+}

@@ -1,0 +1,148 @@
+# Trased: a real cloud browser for AI agents
+
+Trased gives your agent its own Chrome in the cloud. Add one address to your MCP client
+and the agent can open a page, read it as short text, click, type, stay signed in, and
+bring back screenshots or markdown. There is nothing to install.
+
+```
+https://api.trased.dev/mcp
+```
+
+Works in Claude (web, desktop and phone), Claude Code, Cursor, VS Code, Codex, Windsurf,
+Gemini CLI, Zed and any other MCP client.
+
+- Website: https://trased.dev
+- MCP guide: https://trased.dev/docs/mcp
+- API reference: https://trased.dev/docs/api
+- Pricing: https://trased.dev/pricing (free for 100 browser minutes a month)
+- MCP Registry name: `dev.trased/browser`
+
+## What the agent sees
+
+A page comes back as text in reading order, with an id in brackets on every control the
+agent can use:
+
+```
+  heading "Sign in"
+[3] textbox "Email"
+[4] textbox "Password"
+[6] button "Sign in"
+```
+
+The agent passes an id to `click` or `type`. Clicks are real mouse clicks, and the agent
+is told when something is covering its target.
+
+## Connect
+
+You need a free Trased account and an API key from https://trased.dev/dashboard. The
+first time a client connects, it opens a Trased page where you paste the key once. The
+client gets its own access and never sees the key.
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http trased https://api.trased.dev/mcp
+```
+
+Or add [`examples/claude-code.mcp.json`](examples/claude-code.mcp.json) to your project as `.mcp.json`.
+
+**Claude on the web, desktop or phone**
+
+Settings → Connectors → add a custom connector with the address above.
+
+**Cursor**
+
+Add [`examples/cursor.mcp.json`](examples/cursor.mcp.json) to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "trased": { "url": "https://api.trased.dev/mcp" }
+  }
+}
+```
+
+**VS Code**
+
+Add [`examples/vscode.mcp.json`](examples/vscode.mcp.json) to `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "trased": { "type": "http", "url": "https://api.trased.dev/mcp" }
+  }
+}
+```
+
+**Other clients**
+
+Add a remote MCP server over HTTP with the address above. For a client that only runs
+local commands:
+
+```bash
+npx mcp-remote https://api.trased.dev/mcp
+```
+
+A client that can't open a sign-in page can send the key as a header:
+`Authorization: Bearer YOUR_API_KEY`.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `open` | Start a browser on a URL. Returns the session id and the page as text. Takes an optional `profile` name to start signed in. |
+| `look` | What is on screen now: headings, text, and the controls with their ids. |
+| `read` | The whole page as markdown, below the fold included. |
+| `click` | A real mouse click on a control, by id. Returns the page afterwards. |
+| `type` | Replace a field's contents. Set `submit` to press Enter afterwards. |
+| `press` | Enter, Tab or Escape. |
+| `navigate` | Go to another URL in the same session, keeping its cookies and sign-in. |
+| `screenshot` | A PNG of the screen. Set `full_page` for the whole page. |
+| `close` | End the session. The browser is destroyed. |
+
+## Staying signed in
+
+Give `open` a `profile` name. The session starts with the cookies and site storage the
+last session with that name ended with, and saves them again when it closes. Sign in
+once, and later sessions with the same profile are already signed in.
+
+## What Trased handles for the agent
+
+- Cookie banners are accepted as pages load.
+- Typed passwords and one-time codes are removed from everything the agent reads.
+- Alert and confirm boxes are accepted, and the agent is told.
+- Private network addresses are refused.
+- Each session is its own browser, destroyed when it closes.
+
+## Things to try
+
+> Open news.ycombinator.com and tell me the top five stories.
+
+> Go to our staging site, sign in with the test account, and check that the export
+> button on Reports downloads a CSV.
+
+> Take a full-page screenshot of our pricing page and tell me if anything overlaps.
+
+## Not only MCP
+
+The same browser has a REST API. One call turns a URL into markdown or a screenshot:
+
+```bash
+curl https://api.trased.dev/v1/capture \
+  -H "Authorization: Bearer $TRASED_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://example.com", "markdown": true}'
+```
+
+See the [API reference](https://trased.dev/docs/api).
+
+## About this repository
+
+This repository holds the public description of Trased's hosted MCP server: this guide,
+[`server.json`](server.json) as published to the MCP Registry, and client configuration
+examples. The service itself runs at `api.trased.dev`.
+
+Questions and problems: founders@trased.dev, or open an issue here.
+
+- [Privacy policy](https://trased.dev/privacy-policy)
+- [Terms](https://trased.dev/terms)
