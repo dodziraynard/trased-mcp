@@ -100,7 +100,7 @@ A client that can't open a sign-in page can send the key as a header:
 | `press` | Enter, Tab or Escape. |
 | `navigate` | Go to another URL in the same session, keeping its cookies and sign-in. |
 | `screenshot` | A PNG of the screen. Set `full_page` for the whole page. |
-| `login` | Fill a sign-in or sign-up form without seeing the password. `fill` types the profile's saved login for the site; `create` makes and saves a new one. |
+| `login` | Fill a sign-in or sign-up form without seeing the password. `fill` types the login your vault holds for the site; `create` makes and saves a new one. |
 | `close` | End the session. The browser is destroyed. |
 
 ## Staying signed in
@@ -111,12 +111,18 @@ once, and later sessions with the same profile are already signed in.
 
 ## Signing in without seeing the password
 
-Open the session with a `profile`, go to the sign-in or sign-up page, and call `login`.
-`create` makes a strong password, saves it to the profile and types it. `fill` types the
-login the profile holds for that site. The agent and the app it runs in never see the
-password: Trased types it into the page and removes it from everything the session
-returns. A login is only typed on the site it was saved for, on an https page, into a
-password field.
+Go to the sign-in or sign-up page and call `login`. Any session works, with or without a
+profile. `create` makes a strong password, saves it to your vault and types it. `fill`
+types the login your vault holds for that site. The agent and the app it runs in never
+see the password: Trased types it into the page and removes it from everything the
+session returns. A login is only typed on the site it was saved for, on an https page,
+into a password field.
+
+Logins live in your [vault](https://trased.dev/vault), where you choose which agents may
+use each one. An agent is an API key. A login an agent creates is open to that agent; a
+login you add yourself is open to the agents you tick. When an agent has no login it may
+use on a site, `login` answers with a link: open it, add the login or allow the agent,
+and tell the agent to try again.
 
 ## What Trased handles for the agent
 

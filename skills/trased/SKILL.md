@@ -110,7 +110,7 @@ at a time.
 
 ## Signing in
 
-With a profile, let Trased handle passwords. On a sign-up page:
+Let Trased handle passwords. It works in any session, with or without a profile. On a sign-up page:
 
 ```bash
 curl -s https://api.trased.dev/v1/sessions/$ID/login \
@@ -119,10 +119,15 @@ curl -s https://api.trased.dev/v1/sessions/$ID/login \
   -d '{"action": "create", "username": "ada@acme.com"}'
 ```
 
-Trased makes a strong password, saves it to the profile and types it into the form. On a
-sign-in page, `{"action": "fill"}` types the login saved for that site. You never see the
-password, and it is only typed on the site it was saved for. Click the form's own button
-afterwards. Over MCP this is the `login` tool.
+Trased makes a strong password, saves it to the user's vault and types it into the form.
+On a sign-in page, `{"action": "fill"}` types the login the vault holds for that site. You
+never see the password, and it is only typed on the site it was saved for. Click the
+form's own button afterwards. Over MCP this is the `login` tool.
+
+The user chooses which logins you may use. When `login` answers `"ok": false` with a link
+to `trased.dev/vault`, give that link to the user exactly as it is and wait: it opens
+their vault on the login to add or to allow for you. Call `login` again once they say it
+is done.
 
 ## Rules
 
