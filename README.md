@@ -178,8 +178,9 @@ See the [API reference](https://trased.dev/docs/api).
 
 This repository holds the public description of Trased's hosted MCP server: this guide,
 [`server.json`](server.json) as published to the MCP Registry, client configuration
-examples, and an [OpenClaw skill](skills/trased/SKILL.md). The service itself runs at
-`api.trased.dev`.
+examples, an [OpenClaw skill](skills/trased/SKILL.md), and a
+[Cursor plugin](cursor-plugin/) that adds the server and a skill for using it. The
+service itself runs at `api.trased.dev`. The files here are under the [MIT licence](LICENSE).
 
 Questions and problems: founders@trased.dev, or open an issue here.
 

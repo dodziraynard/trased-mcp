@@ -1,0 +1,15 @@
+{
+  "name": "trased",
+  "displayName": "Trased",
+  "version": "0.1.0",
+  "description": "A real Chrome in the cloud for your agent: open any page, read it as short text with numbered controls, click, type, stay signed in, and take screenshots.",
+  "author": {
+    "name": "Trased",
+    "email": "founders@trased.dev"
+  },
+  "homepage": "https://trased.dev/browser-mcp",
+  "repository": "https://github.com/dodziraynard/trased-mcp",
+  "license": "MIT",
+  "keywords": ["browser", "browser-automation", "mcp", "web", "screenshots", "login", "testing"],
+  "logo": "assets/logo.svg"
+}
