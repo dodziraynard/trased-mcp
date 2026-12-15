@@ -97,10 +97,17 @@ A client that can't open a sign-in page can send the key as a header:
 | `open` | Start a browser on a URL. Returns the session id and the page as text. Takes an optional `profile` name to start signed in. |
 | `look` | What is on screen now: headings, text, and the controls with their ids. |
 | `read` | The whole page as markdown, below the fold included. |
+| `scroll` | Most of a screen down or up. Returns what came into view. |
+| `find` | The lines anywhere on the page with all of your words, marked if above or below the screen. |
 | `click` | A real mouse click on a control, by id. Returns the page afterwards. |
+| `hover` | Move the mouse over a control without clicking, to open a menu or show hidden actions. |
+| `drag` | Drag a control and drop it on another, or on words shown where it should go. |
 | `type` | Replace a field's contents. Set `submit` to press Enter afterwards. |
+| `select` | Choose an option in a dropdown by the words it shows. |
+| `upload` | Give a file field a file from an http or https address. |
 | `press` | Enter, Tab or Escape. |
 | `navigate` | Go to another URL in the same session, keeping its cookies and sign-in. |
+| `tab` | List the session's tabs, such as a sign-in popup, or switch to one. |
 | `screenshot` | A PNG of the screen. Set `full_page` for the whole page. |
 | `login` | Fill a sign-in or sign-up form without seeing the password. `fill` types the login your vault holds for the site; `create` makes and saves a new one. |
 | `handoff` | Hand the browser to you for a step only you can do, in the conversation or by link. What you type is never shown to the agent. |

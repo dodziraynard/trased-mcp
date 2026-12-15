@@ -23,8 +23,9 @@ Trased runs a real Chrome for you at `https://api.trased.dev`. Every request car
 header `Authorization: Bearer $TRASED_API_KEY`. Never print the key or write it to a file.
 
 If your client supports MCP, the same browser is available at `https://api.trased.dev/mcp`
-with the tools `open`, `look`, `read`, `click`, `type`, `press`, `navigate`, `screenshot`,
-`login`, `handoff`, `handoff_wait` and `close`. Prefer those when they are connected. The calls below are the REST equivalent.
+with the tools `open`, `look`, `read`, `scroll`, `find`, `click`, `hover`, `drag`, `type`,
+`select`, `upload`, `press`, `navigate`, `tab`, `screenshot`, `login`, `handoff`, `handoff_wait`
+and `close`. Prefer those when they are connected. The calls below are the REST equivalent.
 
 ## One call: read or screenshot a page
 
@@ -79,7 +80,12 @@ Use a session when you need to click, type or move through several pages.
    ```
 
    Actions: `{"action": "click", "id": 6}`, `{"action": "type", "id": 3, "text": "..."}`,
-   `{"action": "press", "key": "Enter"}` (Enter, Tab or Escape). A reply with
+   `{"action": "press", "key": "Enter"}` (Enter, Tab or Escape), `{"action": "hover", "id": 9}`,
+   `{"action": "select", "id": 5, "option": "United Kingdom"}`,
+   `{"action": "drag", "id": 14, "to_text": "Done"}`,
+   `{"action": "upload", "id": 8, "url": "https://files.example.com/invoice.pdf"}`,
+   `{"action": "scroll", "direction": "down"}` and `{"action": "tab", "tab": 2}`.
+   To find words anywhere on the page, add `?find=` to look. A reply with
    `"ok": false` carries the reason, such as a dialog covering the control.
 
 4. **Read the reply.** Each action answers with what changed on screen. An id stays with its
