@@ -36,9 +36,10 @@ is told when something is covering its target.
 
 ## Connect
 
-You need a free Trased account and an API key from https://trased.dev/dashboard. The
-first time a client connects, it opens a Trased page where you paste the key once. The
-client gets its own access and never sees the key.
+The first time a client connects, it opens a Trased page where you sign in with Google
+or an email link and press Allow. A free account is made the first time you sign in.
+To connect with a key from https://trased.dev/dashboard, choose "Use an API key instead"
+on that page.
 
 **Claude Code**
 
